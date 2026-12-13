@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data: https://shared.cloudflare.steamstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Benevol</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body class="intro-on">
+  <!-- ================= Abertura (VFX + SFX) ================= -->
+  <div id="intro" aria-label="Benevol launcher, created by couto. Have fun!">
+    <canvas id="isym"></canvas>
+    <canvas id="fx"></canvas>
+    <div class="i-grain"></div>
+    <div class="i-stage">
+      <div class="i-line"></div>
+      <div class="i-ripple"></div>
+      <h1 class="i-word"><span class="w1"></span></h1>
+      <div class="i-sub"><span class="w2"></span></div>
+      <p class="i-credit"><span class="by">created by</span> <span class="who"></span></p>
+      <p class="i-fun">have fun</p>
+    </div>
+    <div class="i-load"><i></i><span id="intro-status">Carregando biblioteca</span></div>
+    <span class="i-skip">Pressione qualquer tecla para pular</span>
+  </div>
+
+  <!-- ================= Fundo: o simbionte (symbiote.js) ================= -->
+  <div id="backdrop" aria-hidden="true"><canvas id="symbiote"></canvas></div>
+
+  <div id="app">
+    <!-- Barra lateral de seções -->
+    <aside class="rail" aria-label="Seções">
+      <div class="brand"><span class="emblem">B</span></div>
+      <nav class="rail-nav">
+        <button class="rail-btn" data-nav data-tab="library" aria-label="Biblioteca"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="9" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="9" rx="1.6"/><path d="M4 17h16M4 20.5h11"/></svg><span class="tip">Biblioteca</span></button>
+        <button class="rail-btn" data-nav data-tab="apps" aria-label="Apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></svg><span class="tip">Apps</span></button>
+        <button class="rail-btn" data-nav data-tab="settings" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="tip">Configurações</span></button>
+      </nav>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-nav data-action="minimize" aria-label="Minimizar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="tip">Minimizar</span></button>
+      <button class="rail-btn" data-nav data-action="quit" aria-label="Sair"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.6a8 8 0 1 0 11.4 0"/></svg><span class="tip">Sair</span></button>
+    </aside>
+
+    <header class="topbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search" data-nav type="search" placeholder="Buscar" autocomplete="off" spellcheck="false" aria-label="Buscar jogos">
+        <kbd>/</kbd>
+      </label>
+      <nav id="quick" class="quick" aria-label="Jogados recentemente"></nav>
+      <div class="status">
+        <span id="pad-status" class="pad"><svg viewBox="0 0 24 24"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.4 5.5l-.8 3.4a2.2 2.2 0 0 1-3.8 1L14.5 16h-5l-1.8 1.9a2.2 2.2 0 0 1-3.8-1l-.8-3.4A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 11v3M6.5 12.5h3"/></svg><span id="pad-name">Sem controle</span></span>
+        <div class="clock"><time id="clock"></time><small id="date"></small></div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="view-library" class="view">
+        <!-- Destaque panorâmico: único lugar com movimento ambiente -->
+        <div id="hero" class="hero" hidden>
+          <div class="hero-art"><div class="hero-layer l1"></div><div class="hero-layer l2"></div></div>
+          <div class="hero-scrim"></div>
+          <div class="hero-content"></div>
+        </div>
+
+        <div class="lib">
+          <div class="lib-head">
+            <h1 id="lib-title">Biblioteca</h1>
+            <span id="lib-count" class="count"></span>
+          </div>
+          <div class="lib-bar">
+            <div id="filters" class="pills" role="tablist" aria-label="Filtros"></div>
+            <div id="sorts" class="pills subtle" aria-label="Ordenar"></div>
+          </div>
+          <div id="grid" class="grid" role="list"></div>
+          <div id="empty" class="empty" hidden></div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view" hidden>
+        <div class="settings-wrap">
+          <div class="settings-intro">
+            <span class="emblem big">B</span>
+            <h1>Configurações</h1>
+            <p id="settings-summary"></p>
+          </div>
+          <div id="settings" class="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hints-wrap" aria-hidden="true"><div class="hints" id="hints"></div></footer>
+  </div>
+
+  <!-- Página do jogo -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="sheet">
+      <div class="sheet-banner"><div class="sheet-art"></div><div class="sheet-scrim"></div>
+        <div class="sheet-head"><span class="modal-source"></span><h2 id="modal-title"></h2>
+          <input id="rename" class="rename" data-nav hidden aria-label="Nome do jogo" spellcheck="false"></div>
+      </div>
+      <div class="sheet-body">
+        <div class="modal-actions"></div>
+        <dl class="modal-stats"></dl>
+        <dl class="modal-info"></dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Iniciando jogo -->
+  <div id="launching" hidden aria-live="assertive">
+    <div class="launch-art"></div><div class="launch-shade"></div>
+    <div class="launch-text">
+      <div class="launch-ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/></svg></div>
+      <small>Iniciando</small><strong></strong><span class="launch-sub">have fun</span>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="intro.js"></script>
+  <script src="symbiote.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

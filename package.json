@@ -1,0 +1,14 @@
+{
+  "name": "benevol-launcher",
+  "productName": "Benevol",
+  "version": "1.0.0",
+  "description": "Benevol - launcher de jogos para teclado e controle",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

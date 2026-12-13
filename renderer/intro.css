@@ -1,0 +1,86 @@
+/* ==================== Benevol — abertura (tema branco) ====================
+   Linha do tempo em intro.js (classes .s0 … .s7 no #intro):
+   s0 linha nasce · s1 BENEVOL entra em foco · s2 LAUNCHER · s3 respira
+   s4 sobe e abre espaço · s5 created by · s6 couto (verde) · s7 have fun · out: obturador fecha */
+#intro {
+  --paper: #f6f6f3; --ink: #0b0b0c; --ink-2: #6b6b70; --green: #12b76a;
+  position: fixed; inset: 0; z-index: 200; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 45%, #ffffff 0%, var(--paper) 55%, #e9e9e4 100%);
+  color: var(--ink); font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+}
+#fx, #isym { position: absolute; inset: 0; width: 100%; height: 100%; }
+.i-grain { position: absolute; inset: -50%; opacity: .05; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: i-grain 1s steps(6) infinite; }
+@keyframes i-grain { 0% { transform: translate(0,0); } 33% { transform: translate(-3%,2%); } 66% { transform: translate(2%,-3%); } }
+
+.i-stage { position: relative; display: grid; justify-items: center; color: #fff; mix-blend-mode: difference; transition: transform 900ms cubic-bezier(.16,1,.3,1); }
+#intro.s3 .i-stage { animation: i-breathe 3.2s ease-in-out both; }
+@keyframes i-breathe { from { transform: scale(1); } to { transform: scale(1.025); } }
+#intro.s4 .i-stage { transform: translateY(-5vh); animation: none; }
+
+/* Linha-guia: nasce do centro e vira o "horizonte" das letras */
+.i-line { position: absolute; top: 50%; left: 50%; width: 62vw; height: 2px; background: #fff; transform: translate(-50%, -50%) scaleX(0);
+  transition: transform 620ms cubic-bezier(.7,0,.2,1), width 700ms cubic-bezier(.16,1,.3,1), top 700ms cubic-bezier(.16,1,.3,1), opacity 500ms ease; }
+#intro.s0 .i-line { transform: translate(-50%, -50%) scaleX(1); }
+#intro.s1 .i-line { width: 30vw; top: 18.6vh; }
+#intro.s2 .i-line { width: 5vw; }
+#intro.s5 .i-line { opacity: 0; }
+
+/* Onda de foco: círculo fino que expande no momento do impacto */
+.i-ripple { position: absolute; left: 50%; top: 8vh; width: 16vmin; height: 16vmin; margin: -8vmin 0 0 -8vmin; border-radius: 50%; border: 1.5px solid #fff; opacity: 0; }
+#intro.s1 .i-ripple { animation: i-ripple 1100ms cubic-bezier(.16,1,.3,1) forwards; }
+@keyframes i-ripple { 0% { opacity: .55; transform: scale(.2); } 100% { opacity: 0; transform: scale(7); border-width: .5px; } }
+
+/* BENEVOL — puxada de foco: desfocado, grande e espaçado -> nítido e justo */
+.i-word { margin: 0; font-weight: 800; font-size: 16vh; line-height: 1; letter-spacing: -.035em; display: flex; }
+.i-word .ch { display: inline-block; opacity: 0; filter: blur(18px); transform: translateY(.18em) scale(1.35); margin: 0 .22em;
+  transition: opacity 700ms ease, filter 900ms cubic-bezier(.16,1,.3,1), transform 1000ms cubic-bezier(.16,1,.3,1), margin 1100ms cubic-bezier(.16,1,.3,1);
+  transition-delay: calc(var(--k) * 45ms); }
+#intro.s1 .i-word .ch { opacity: 1; filter: blur(0); transform: none; margin: 0; }
+
+/* LAUNCHER — fino e bem espaçado, letra a letra */
+.i-sub { margin-top: 6vh; font-weight: 300; font-size: 2.6vh; letter-spacing: 1.1em; margin-right: -1.1em; text-transform: uppercase; display: flex; }
+.i-sub .ch { display: inline-block; opacity: 0; transform: translateY(10px); transition: opacity 420ms ease, transform 520ms cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--k) * 60ms); }
+#intro.s2 .i-sub .ch { opacity: 1; transform: none; }
+
+/* created by couto */
+.i-credit { margin: 5.2vh 0 0; height: 4.4vh; display: flex; align-items: baseline; gap: .45em; font-size: 3vh; opacity: 0; transition: opacity 500ms ease; }
+#intro.s5 .i-credit { opacity: 1; }
+.i-credit .by { font-family: "Sitka Text", Georgia, serif; font-style: italic; color: #888880; transform: translateX(14px); transition: transform 700ms cubic-bezier(.16,1,.3,1); }
+#intro.s5 .i-credit .by { transform: none; }
+.i-credit .who { position: relative; font-weight: 800; color: #e13c86; letter-spacing: -.01em; display: inline-flex; }
+.i-credit .who .ch { display: inline-block; opacity: 0; transform: translateY(.4em) rotate(8deg); transition: opacity 260ms ease, transform 460ms cubic-bezier(.34,1.56,.64,1); transition-delay: calc(var(--k) * 70ms); }
+#intro.s6 .i-credit .who .ch { opacity: 1; transform: none; }
+.i-credit .who::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.18em; height: 3px; border-radius: 3px; background: #e13c86;
+  transform: scaleX(0); transform-origin: left; transition: transform 600ms cubic-bezier(.7,0,.2,1) 380ms; }
+#intro.s6 .i-credit .who::after { transform: scaleX(1); }
+
+.i-fun { margin: 2.2vh 0 0; font-size: 1.7vh; font-weight: 600; letter-spacing: .6em; margin-right: -.6em; text-transform: uppercase; color: #888880; opacity: 0; transform: translateY(6px);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(.16,1,.3,1), letter-spacing 1400ms cubic-bezier(.16,1,.3,1); }
+#intro.s7 .i-fun { opacity: 1; transform: none; letter-spacing: .4em; margin-right: -.4em; }
+
+/* Carregamento */
+.i-load { position: absolute; bottom: 4vh; mix-blend-mode: difference; display: grid; justify-items: center; gap: 12px; opacity: 0; transition: opacity 500ms ease 300ms; }
+.i-load i { display: none; width: 18vw; max-width: 300px; height: 2px; background: rgba(11,11,12,.1); position: relative; overflow: hidden; }
+.i-load i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 500ms cubic-bezier(.16,1,.3,1); background: var(--ink); }
+.i-load span { font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #7a7a78; }
+#intro.s1 .i-load { opacity: 1; }
+.i-skip { position: absolute; right: 32px; bottom: 26px; mix-blend-mode: difference; font-family: "Segoe UI", sans-serif; font-size: 12.5px; color: #707070; opacity: 0; transition: opacity 600ms ease 1s; }
+#intro.s0 .i-skip { opacity: 1; }
+
+/* Saída: o conteúdo some e o papel branco fecha como um obturador, revelando o launcher. */
+#intro.flood .i-stage, #intro.flood .i-load, #intro.flood .i-skip { opacity: 0; transform: scale(1.06); filter: blur(10px); transition: opacity 500ms ease 150ms, transform 700ms cubic-bezier(.7,0,.2,1), filter 500ms ease 150ms; }
+#intro.out { opacity: 0; transition: opacity 650ms ease; pointer-events: none; }
+#intro.no-isym.out { transition-duration: 400ms; }
+#intro.no-isym .i-load i { display: block; }
+#intro.gone { display: none; }
+
+body.reduce-motion #intro *, body.reduce-motion #intro { animation: none !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+body.reduce-motion #intro.out { opacity: 0; }
+
+/* O nome moldado pelo simbionte: o texto vira só a forma (o shader desenha a tinta). */
+#intro.sym-couto .i-credit { height: auto; align-items: center; }
+#intro.sym-couto .i-credit .who { font-size: 2.5em; color: transparent; letter-spacing: .01em; }
+#intro.sym-couto .i-credit .who::after { display: none; }
+#intro.sym-couto .i-credit .who .ch { opacity: 1; transform: none; transition: none; }
